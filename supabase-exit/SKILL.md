@@ -1,0 +1,8 @@
+---
+name: supabase-exit
+description: Move an app off Supabase (Postgres + Auth + Storage + RLS + RPC/trigger logic) onto a stack you own — Railway Postgres via Prisma, a Railway Volume for files, server-side sessions in Next.js Route Handlers, PostHog kept — with a survey script, a risk register and mitigations, a data + storage migration with parity checks, a freeze-and-flip cutover runbook, rollback, and a definition of done. Use when asked to leave/exit/migrate off Supabase, "get off Supabase", replace Supabase Auth/Storage/RLS, move a Supabase app to Railway Postgres/Prisma, plan a backend migration for a Vite+Supabase or Next+Supabase app, or when the user types /supabase-exit. NOT for moving hosting off Bolt/Lovable while keeping Supabase (that is /bolttransfer, /lovabletransfer, /vibecodetransfer), and not for greenfield stack choice (that is /architecture).
+---
+
+The full instructions for this skill are in `supabase-exit.md`, in this same folder, with three scripts beside it (`supabase-survey.sh`, `parity-check.sh`, `migrate-storage.mjs`). Read `architecture/architecture.md` (the sibling skill) first for the target stack, then this guide in full and follow it — re-read it each time; do not rely on memory. Build and ship under `builder`; verify UI with `screenshotqa` (and the `mobileqa` suite as a commit gate, if you use it); run `security` before cutover.
+
+(This file is just the Claude adapter so the skill auto-triggers. The portable guide is `supabase-exit.md` and works with any AI. Licensed CC BY 4.0. Companion to /architecture, /builder, /security, /vibecodetransfer.)

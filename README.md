@@ -39,6 +39,47 @@ The guide keeps its own name (`screenshotqa.md`), so it's the canonical artifact
 | [crew-exec](crew-exec/crew-exec.md) | Red-team an executive deliverable (readout, board deck, proposal) with a fixed 8-persona crew — four hostile executive chairs, a synthesizer, an evidence auditor that traces claims to source transcripts, a narrative/altitude strategist, and a completeness cop. Visible debate → prioritized fix list. |
 | [skillwriter](skillwriter/skillwriter.md) | How to write a skill to disk: the two-file convention (thin `SKILL.md` adapter + named guide), adapter template and footers, trigger-rich descriptions, sibling references, base+overlay and family patterns, versioning + README + symlink, and an audit checklist. |
 
+### Launching AI-built apps
+
+| Skill | What it does |
+|---|---|
+| [architecture](architecture/architecture.md) | A recommended web-app stack and deploy setup (Next.js + Railway + Postgres + PostHog) with conventions for AI calls, volume persistence, analytics, and email. For scaffolding a new app or choosing a stack. |
+| [vibecodetransfer](vibecodetransfer/vibecodetransfer.md) | The platform-agnostic base for moving an app off a vibe-coding platform onto hosting you own: inventory the lock-in, lift-and-shift the build, repoint analytics, cut over, and verify. |
+| [bolttransfer](bolttransfer/bolttransfer.md) | Overlay for Bolt.new apps: keep the Vite/React/Supabase SPA, move it to Railway via Dockerfile + Caddy, add PostHog, and remove every Bolt dependency. |
+| [lovabletransfer](lovabletransfer/lovabletransfer.md) | Overlay for Lovable apps: both the classic Vite SPA and the newer Lovable Cloud + TanStack Start SSR shapes, with Lovable's auth, AI gateway, and build config repointed to services you own. |
+| [supabase-exit](supabase-exit/supabase-exit.md) | Move an app off Supabase (Postgres, Auth, Storage, RLS, RPC) onto Railway Postgres + Prisma, with a survey script, risk register, data and storage migration with parity checks, a cutover runbook, and rollback. |
+
+### Product specs
+
+| Skill | What it does |
+|---|---|
+| [vertical-slicer](vertical-slicer/vertical-slicer.md) | Turn a rough "dream product" into four Vertical Slice options, then write a mock-data-first MVP spec for the one you pick: prototyper instructions, ICP, 0-to-1 goal and key results, the flow to test, the 11-star framework, business model, and risks. |
+| [spec-maker](spec-maker/spec-maker.md) | Turn an app idea into a full 13-section product spec: goals, features, UX flows (Aha moment, FTUE), backend and data flows, data collection, business model, KPIs, risks, and a technical section. |
+
+### Content and writing
+
+| Skill | What it does |
+|---|---|
+| [content-helper](content-helper/content-helper.md) | Build teaching and workshop content in Google Slides, Google Docs, Miro, and Lucidspark — exercise slides, printable worksheets, answer keys, 2x2 maps, handouts, and matching whiteboard frames — rendered and checked after every change. |
+| [editors](editors/editors.md) | Run an editorial board on a draft: a fixed panel of editor personas (targeting, logic, so-what, differentiation, structure, evidence, voice, packaging) reviewing in stages, with a managing editor who turns it into a prioritized fix list. |
+
+### Opportunity Assessment coaching
+
+The Opportunity Assessment (OA) framework is by Jim Morris. Every checker reads [oa-rubric](oa-rubric/oa-rubric.md) first.
+
+| Skill | What it does |
+|---|---|
+| [oa-rubric](oa-rubric/oa-rubric.md) | The shared definitions behind the framework: the five-sticky board (Business Objective, Target Customer, KPI, Key Result, Customer Problem), what each sticky must contain, the coherence rules between them, and the 1–4 scoring scale. |
+| [oa-board-reader](oa-board-reader/oa-board-reader.md) | Transcribe a screenshot of an OA board into labeled, structured sticky text, flagging anything missing, extra, or illegible, before any checker runs. |
+| [oa-problem-check](oa-problem-check/oa-problem-check.md) | Grade the Customer Problem: first-person voice, specific real pain, not a solution in disguise (the "three different solutions" test), Goldilocks scope, and the "so what" ladder. |
+| [oa-customer-check](oa-customer-check/oa-customer-check.md) | Grade the Target Customer: one specific role who has the problem, the user rather than the buyer, narrow enough to count, recruitable as written. |
+| [oa-objective-check](oa-objective-check/oa-objective-check.md) | Grade the Business Objective: answers "so what" for the key result, words only, seven words or fewer, sized for one team in one quarter, free of solutions. |
+| [oa-kpi-check](oa-kpi-check/oa-kpi-check.md) | Grade the KPI: a countable fact with no trend or target, an outcome not an output, the other side of the problem's coin, no vanity or process numbers. |
+| [oa-key-result-check](oa-key-result-check/oa-key-result-check.md) | Grade the Key Result: trend + KPI + from X to Y + time frame, real numbers, deliverables are not key results, plausible ambition and baseline. |
+| [oa-kpi-key-result-check](oa-kpi-key-result-check/oa-kpi-key-result-check.md) | Grade the KPI and Key Result together as one pair, with each finding assigned to the sticky that owns it and matching rewrites. |
+| [oa-coherence-check](oa-coherence-check/oa-coherence-check.md) | Grade the links between stickies: does the problem belong to the customer, does the metric measure the problem, does the objective answer "so what", is a solution hiding anywhere. |
+| [oa-advice](oa-advice/oa-advice.md) | Turn the checker results into one short coaching note a team can act on: headline verdict, what's working, the top fixes in order, and the single next step. |
+
 ## License
 
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) — free to use, adapt, and redistribute (including commercially) with attribution. © 2026 Jim Morris / Flywheel Product Group.
