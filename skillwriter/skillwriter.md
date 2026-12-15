@@ -73,7 +73,7 @@ The public guide also ends with a collection line: `*Part of the [AI Build Skill
 
 ## 7. Naming
 
-- Lowercase, one word where possible (`builder`, `theme`, `screenshotqa`); a hyphen for compound names (`crew-exec`, `oa-rubric`). The folder, the guide, the `name:` field, and the slash command are all the same string.
+- Lowercase, one word where possible (`builder`, `theme`, `screenshotqa`); a hyphen for compound names (`red-team-your-deliverable`, `oa-rubric`). The folder, the guide, the `name:` field, and the slash command are all the same string.
 - **Check the name against vendor and plugin skills before choosing it.** A synced skill with the same name (e.g. `skill-creator`) competes for the same triggers and confuses the prompter about which one fired. This guide is `skillwriter` for exactly that reason.
 - Families share a prefix (`oa-*`); overlays end in the base's noun (`*transfer`).
 

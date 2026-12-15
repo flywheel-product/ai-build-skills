@@ -75,7 +75,7 @@ Builder is the conductor; delegate specialized work to companion skills so each 
 
 - **Visual verification / screenshots → the `screenshotqa` skill** (in this collection) — the render-and-review loop (§1), desktop and phone widths.
 - **The automated mobile compatibility suite → the `mobileqa` skill**, only when the prompter asks for it (§1).
-- **Anything user-visible — layout, interaction, look-and-feel → a `style`/UX skill**; for brand identity (colors, type, logo) → your own brand skill.
+- **Anything user-visible — layout, interaction, look-and-feel → a `usability`/UX skill**; for brand identity (colors, type, logo) → your own brand skill.
 - **User-facing copy → your own voice/copy skill.**
 - **Stack choice, new-app scaffolding, deploy/DB/analytics setup → your own architecture skill.**
 - **Before the first deploy, or before sharing a link publicly → a `security` skill** — treat it as a gate, not a someday.

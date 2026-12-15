@@ -6,7 +6,7 @@
 Example content: an assumptions-mapping frame (important/unimportant x known/unknown, with
 desirable/viable/feasible note banks). Keep the helpers (rect, text, sticky, arrow) and replace the
 section marked EXAMPLE CONTENT with your own frame. Colors are a placeholder palette; swap them for
-your brand. See content-helper.md section 8 for the import steps.
+your brand. See content-builder.md section 8 for the import steps.
 """
 import base64, os, zlib
 from xml.sax.saxutils import escape
