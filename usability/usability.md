@@ -1,4 +1,4 @@
-# style — build good, non-generic, usable UI
+# usability — build good, non-generic, usable UI
 
 A comprehensive, reusable set of design principles and UX patterns for building highly functional, intuitive web applications. These principles are **brand-agnostic** and applicable to any domain.
 
@@ -161,6 +161,15 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 - On desktop, the sidebar should be collapsible but visible by default.
 - On mobile, provide a slide-out drawer accessible from a hamburger menu.
 - Persist the sidebar collapse state across sessions.
+
+### Page Width (desktop)
+
+- One page width for the whole site: the header, the footer and every page's content share the same container, so their left and right edges line up at every screen size. Never give the header or footer a narrower cap than the pages (or the reverse).
+- The container grows with the screen up to **100rem (1600px)**, centered, with **1rem gutters on phones and 2rem from 640px up**. Below 1600px it simply fills the window minus the gutters; it never sits in an artificially narrow column on a wide monitor.
+- Define it once as a shared utility (e.g. Tailwind v4 `@utility page-wrap { margin-inline:auto; width:100%; max-width:100rem; padding-inline:1rem; @media (width >= 40rem) { padding-inline:2rem } }`) and use it everywhere instead of per-page `max-w-*` values.
+- Header and footer backgrounds and borders run edge to edge; only their contents sit in the container.
+- Prose stays readable inside the wide page: cap paragraphs and long text blocks at a reading measure (`max-w-prose`, about 65 characters), and let grids, tables, timelines and dashboards use the full width.
+- Wide horizontal strips (timelines, week-by-week rows) scroll freely. They may scroll to a useful starting point on load, but never snap or pull the user back to a fixed position afterwards.
 
 ### Top Bar
 

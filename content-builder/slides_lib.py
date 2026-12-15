@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """slides_lib.py — helpers for editing Google Slides decks through the `gws` CLI.
 
-Ships with the content-helper skill. Import it from a script, or use the CLI:
+Ships with the content-builder skill. Import it from a script, or use the CLI:
 
     python3 slides_lib.py summarize <presentationId>          # every slide: elements, text, fonts, colors
     python3 slides_lib.py summarize <presentationId> 12       # one slide (1-based)

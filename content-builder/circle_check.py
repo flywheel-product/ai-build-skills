@@ -9,7 +9,7 @@ Renders each slide's LARGE thumbnail (about 2.2 px per pt), finds every small am
 round, mostly amber/orange, the placeholder AMBER in slides_lib.py) that holds dark text.
 If your accent color is not amber, change the AMBER and DARK pixel tests below to match it, and prints the text's offset from the circle's centre in px.
 Anything past 2 px is flagged. Google Slides' default 0.1 in text padding pushes a digit off-centre in any circle
-under about 30 pt; the API cannot set padding, so the fix is in the editor (see content-helper.md §7).
+under about 30 pt; the API cannot set padding, so the fix is in the editor (see content-builder.md §7).
 Needs Python 3 with Pillow, numpy and scipy, and gws on the PATH."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

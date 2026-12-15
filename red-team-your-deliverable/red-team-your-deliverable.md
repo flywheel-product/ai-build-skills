@@ -1,4 +1,4 @@
-# crew-exec — Red-Team an Executive Deliverable with a Fixed Expert Crew
+# red-team-your-deliverable — Red-Team an Executive Deliverable with a Fixed Expert Crew
 
 A playbook for pressure-testing any high-stakes executive deliverable — a consultant readout, a board deck, a strategy memo, a proposal — with a fixed crew of eight AI personas **before** it goes in front of senior leaders. The crew simulates the toughest room the document will ever face, so the room never finds a hole first.
 

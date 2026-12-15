@@ -33,10 +33,10 @@ The guide keeps its own name (`screenshotqa.md`), so it's the canonical artifact
 | [builder](builder/builder.md) | The build-practice playbook: be self-sufficient (verify/diagnose/fix before asking), build & ship discipline (compile clean, don't build over a live dev server, commit→push→live, version + release notes), and which companion skills to pull in when. |
 | [screenshotqa](screenshotqa/screenshotqa.md) | Render a UI and actually look at it — the screenshot-and-review loop, with a portable headless-Chrome helper, data-seeding, responsive + dark-mode checks, and a visual-QA checklist. |
 | [mobileqa](mobileqa/mobileqa.md) | The automated mobile compatibility suite — real phone emulation, every route and overlay, checks for modals taller than the screen, unreachable controls, iOS input zoom, tap targets, safe areas. Opt-in: runs only when the prompter asks. |
-| [style](style/style.md) | Universal style & usability standards for good, non-generic UI — interaction patterns, forms/tables, navigation, feedback states, accessibility, spacing/motion, light/dark, responsiveness. Brand-agnostic. |
+| [usability](usability/usability.md) | Universal style & usability standards for good, non-generic UI — interaction patterns, forms/tables, navigation, feedback states, accessibility, spacing/motion, light/dark, responsiveness. Brand-agnostic. |
 | [security](security/security.md) | Audit a web app against a practical security checklist — auth/RLS, exposed secrets, signups, storage, IDOR, webhooks, headers, XSS — with live-verification steps and a triage table. |
 | [theme](theme/theme.md) | Pick and fully commit to ONE distinct visual aesthetic from a curated library (Glassmorphism, Swiss, Neobrutalism, Cyberpunk, … plus brand-derived looks). For a deliberate, distinctive vibe when a UI isn't bound to a specific brand. |
-| [crew-exec](crew-exec/crew-exec.md) | Red-team an executive deliverable (readout, board deck, proposal) with a fixed 8-persona crew — four hostile executive chairs, a synthesizer, an evidence auditor that traces claims to source transcripts, a narrative/altitude strategist, and a completeness cop. Visible debate → prioritized fix list. |
+| [red-team-your-deliverable](red-team-your-deliverable/red-team-your-deliverable.md) | Red-team an executive deliverable (readout, board deck, proposal) with a fixed 8-persona crew — four hostile executive chairs, a synthesizer, an evidence auditor that traces claims to source transcripts, a narrative/altitude strategist, and a completeness cop. Visible debate → prioritized fix list. |
 | [skillwriter](skillwriter/skillwriter.md) | How to write a skill to disk: the two-file convention (thin `SKILL.md` adapter + named guide), adapter template and footers, trigger-rich descriptions, sibling references, base+overlay and family patterns, versioning + README + symlink, and an audit checklist. |
 
 ### Launching AI-built apps
@@ -60,7 +60,7 @@ The guide keeps its own name (`screenshotqa.md`), so it's the canonical artifact
 
 | Skill | What it does |
 |---|---|
-| [content-helper](content-helper/content-helper.md) | Build teaching and workshop content in Google Slides, Google Docs, Miro, and Lucidspark — exercise slides, printable worksheets, answer keys, 2x2 maps, handouts, and matching whiteboard frames — rendered and checked after every change. |
+| [content-builder](content-builder/content-builder.md) | Build teaching and workshop content in Google Slides, Google Docs, Miro, and Lucidspark — exercise slides, printable worksheets, answer keys, 2x2 maps, handouts, and matching whiteboard frames — rendered and checked after every change. |
 | [editors](editors/editors.md) | Run an editorial board on a draft: a fixed panel of editor personas (targeting, logic, so-what, differentiation, structure, evidence, voice, packaging) reviewing in stages, with a managing editor who turns it into a prioritized fix list. |
 
 ### Opportunity Assessment coaching

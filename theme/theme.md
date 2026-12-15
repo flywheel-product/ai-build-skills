@@ -17,7 +17,7 @@ Explicitly **select the ONE distinct aesthetic** the user chose from the library
 **How this relates to the other skills:**
 - `theme` chooses the *overall visual vibe* for a project — useful when a UI is **not** bound to a specific brand, or when the user wants a deliberate, distinctive look.
 - A **brand skill** (if you have one) defines a specific brand's identity. If a project should look like that brand, the brand *is* the aesthetic — use the brand skill instead of picking from this library.
-- `style` is brand-agnostic UX/usability behavior. It composes with whatever aesthetic you pick here: choose the vibe with `theme`, then make it usable, responsive, and accessible with `style`.
+- `usability` is brand-agnostic UX/usability behavior. It composes with whatever aesthetic you pick here: choose the vibe with `theme`, then make it usable, responsive, and accessible with `usability`.
 
 ---
 
