@@ -30,7 +30,7 @@ The guide keeps its own name (`screenshotqa.md`), so it's the canonical artifact
 
 | Skill | What it does |
 |---|---|
-| [builder](builder/builder.md) | The build-practice playbook: be self-sufficient (verify/diagnose/fix before asking), build & ship discipline (compile clean, don't build over a live dev server, commit→push→live, version + release notes), and which companion skills to pull in when. |
+| [builder](builder/builder.md) | The build-practice playbook: be self-sufficient (verify/diagnose/fix before asking), build & ship discipline (compile clean, don't build over a live dev server, test on localhost, "ship it" commits and pushes, a launch check that sets up GitHub and Railway when they are missing, version + release notes), and which companion skills to pull in when. |
 | [screenshotqa](screenshotqa/screenshotqa.md) | Render a UI and actually look at it — the screenshot-and-review loop, with a portable headless-Chrome helper, data-seeding, responsive + dark-mode checks, and a visual-QA checklist. |
 | [mobileqa](mobileqa/mobileqa.md) | The automated mobile compatibility suite — real phone emulation, every route and overlay, checks for modals taller than the screen, unreachable controls, iOS input zoom, tap targets, safe areas. Opt-in: runs only when the prompter asks. |
 | [usability](usability/usability.md) | Universal style & usability standards for good, non-generic UI — interaction patterns, forms/tables, navigation, feedback states, accessibility, spacing/motion, light/dark, responsiveness. Brand-agnostic. |

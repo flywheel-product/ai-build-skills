@@ -69,7 +69,7 @@ The public guide also ends with a collection line: `*Part of the [AI Build Skill
 - **Every skill lives in a git collection repo**, never as a loose folder in `~/.claude/skills/`. A loose folder has no history, no undo, and no README entry; it is invisible to the next person. Generic → the public collection (CC BY). Org-specific (brand, voice, stack, internal workflows) → the private one.
 - **`~/.claude/skills/<skill>` is a symlink into the repo.** Claude Code reads it there; edits land in git.
 - **Add a row to the collection README's table** in the same commit. The README is how a human finds a skill; a stale table means the skill effectively does not exist.
-- **Ship it like code:** branch → commit → push → PR → merge. Don't let guide edits sit uncommitted; the whole point of a living playbook is that the latest lesson is the one everyone reads.
+- **Ship it like code:** commit → push. Don't let guide edits sit uncommitted; the whole point of a living playbook is that the latest lesson is the one everyone reads.
 
 ## 7. Naming
 
