@@ -1,18 +1,16 @@
-# usability — build good, non-generic, usable UI
+# ux-and-usability — build UI that works well and is easy to use
 
-A comprehensive, reusable set of design principles and UX patterns for building highly functional, intuitive web applications. These principles are **brand-agnostic** and applicable to any domain.
+A comprehensive, reusable set of UX and usability patterns for building highly functional, intuitive web applications: how the UI *behaves*. These patterns are **brand-agnostic** and applicable to any domain.
 
 > Throughout, **"the prompter"** = the person directing the build (you, or your user).
 
-> **Relationship to your brand guide:** This guide governs *how* to build good UI —
-> interaction patterns, behaviors, structure, spacing, motion mechanics, and
-> light/dark plumbing. It does **not** choose colors, fonts, or logos. Wherever this
-> guide says "accent," "primary color," "display font," etc., pull the actual value
-> from your own brand skill. Never invent or substitute a brand's palette or
-> typefaces — that decision belongs to the brand.
-
-OBJECTIVE: Generate distinctive, high-quality, and non-generic frontend interfaces.
-CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on average, safe, or generic designs. Prioritize creativity, surprise, and the active brand's specific aesthetic intent over safe defaults.
+> **Relationship to your brand identity and style guide:** This guide governs *how the UI works* —
+> interaction patterns, behaviors, structure, feedback, accessibility, responsiveness and
+> light/dark plumbing. It does **not** decide how anything *looks*: colors, fonts, logos,
+> corners, borders, shadows, spacing scale, type scale, component looks, backgrounds and
+> motion style all belong to your brand identity and style guide. Wherever this guide says
+> "accent," "primary button," "danger color," etc., it names a role; the brand decides what
+> that role looks like. Never fill a look decision with a default.
 
 ## Table of contents
 
@@ -26,7 +24,7 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 - [7. Media & file handling](#7-media--file-handling)
 - [8. Empty states & edge cases](#8-empty-states--edge-cases)
 - [9. Accessibility & usability defaults](#9-accessibility--usability-defaults)
-- [10. Visual hierarchy & consistency](#10-visual-hierarchy--consistency)
+- [10. Visual structure & states](#10-visual-structure--states)
 - [11. Filters & search](#11-filters--search)
 - [12. Links & external resources](#12-links--external-resources)
 - [13. Multi-select & assignment](#13-multi-select--assignment)
@@ -41,13 +39,11 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 
 ## 0. Mandatory operational rules
 
-1. **Universal Theming:** ALL outputs MUST implement a functional Light/Dark mode toggle. Use CSS variables for all color tokens, sourcing the actual values from your own brand skill.
-2. **Creative Formatting:** Never output bare-bones HTML. Every element must be styled intentionally to match the brand's aesthetic.
-3. **Single-File Architecture:** (If applicable to the specific framework requested) Keep code self-contained.
-4. **Avoid annoyance:** The experience and the look-and-feel should never take away from the content. Constant animations, flashing lights, challenging contrast, etc., should never be used.
-5. **Mobile:** Everything should be responsive and work equally well on mobile and desktop. Ensure text isn't truncated, input fields are legible, and labels are visible.
-6. **Delight:** While the focus must be on delivering value to the end user, we should include moments of delight that permeate the product. This could be color, imagery, typeface, iconography, voice/style, animation, or other aspects.
-7. **Share:** Great products deserve to be seen! Make sure there are the necessary OpenGraph tags so that a link to the site expands properly with a description and an image, across all major sharing platforms (Facebook, Twitter, LinkedIn, Bluesky, Threads, Slack, Discord).
+1. **Universal Theming:** ALL outputs MUST implement a functional Light/Dark mode toggle. Use CSS variables for all color tokens, sourcing the actual values from your brand identity and style guide.
+2. **Single-File Architecture:** (If applicable to the specific framework requested) Keep code self-contained.
+3. **Avoid annoyance:** The experience and the look-and-feel should never take away from the content. Constant animations, flashing lights, challenging contrast, etc., should never be used.
+4. **Mobile:** Everything should be responsive and work equally well on mobile and desktop. Ensure text isn't truncated, input fields are legible, and labels are visible.
+5. **Share:** Great products deserve to be seen! Make sure there are the necessary OpenGraph tags so that a link to the site expands properly with a description and an image, across all major sharing platforms (Facebook, Twitter, LinkedIn, Bluesky, Threads, Slack, Discord).
 
 ## 1. Data entry & editing patterns
 
@@ -227,12 +223,12 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 ### Error States
 
 - Display errors as inline banners (not modals) with: error icon, descriptive message, and a retry button.
-- Use a semi-transparent colored background (red/warning) that integrates with the page flow rather than overlaying content.
+- The banner sits in the page flow rather than overlaying content; its look (background, border, icon) comes from the brand.
 - Never show raw error messages to users; provide human-readable descriptions.
 
 ### Empty States
 
-- When a list or table has no items, show a centered empty state with: a relevant icon in a circular background, a title ("No items found"), optional description, and a primary action button to create the first item.
+- When a list or table has no items, show a centered empty state with: an icon or illustration in the brand's style, a title ("No items found"), optional description, and a primary action button to create the first item.
 - Apply fade-in animation for smooth appearance.
 - Use the same empty state component pattern across all list views for consistency.
 
@@ -248,7 +244,7 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 - When an item leaves a list because the user acted on it — deleted, triaged, completed, moved, filed elsewhere — animate it **out** (a soft fade + height collapse over ~200–300ms) before removing it from the view. An instant disappearance is too fast to perceive: the user is left wondering whether the action registered or where the item went. This is called an **exit transition** (or exit animation) — the counterpart to entrance animations.
 - Collapse the row's height, not just its opacity, so the neighbors slide up smoothly to close the gap instead of snapping into place.
 - Defer the real state change (the optimistic update / removal) until the animation has played — the row must stay mounted while it fades. A small `setTimeout` matching the transition duration is enough.
-- This is the one case where animating already-visible content is correct (see Motion & Interaction, which otherwise animates only *appearing* content).
+- This is the one case where animating already-visible content is correct (the brand's motion rules otherwise animate only *appearing* content).
 - Respect `prefers-reduced-motion`: drop the transition and remove instantly for users who opt out.
 - Implementation tip: a CSS grid wrapper transitioning `grid-template-rows: 1fr → 0fr` (with `overflow: hidden` on the child) animates a height-`auto` collapse with no JS measurement.
 
@@ -266,7 +262,7 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 ### Modal Forms for Creation
 
 - Use centered modals for creating new entities, holding the complete add form above.
-- Label format: uppercase, small text, muted color, positioned above the input.
+- Labels sit above the input; their type style (size, case, color) comes from the brand.
 - Disable the submit button until all required fields have values.
 - Provide Cancel (secondary) and Create (primary) buttons at the bottom.
 - Close on Escape key press.
@@ -283,11 +279,11 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 - Use grid layouts with responsive column counts for multi-field forms.
 - Group related fields logically (identity fields together, status fields together, dates together).
 
-### Input Styling
+### Input Behavior
 
-- All inputs share a consistent base style: rounded borders, subtle background, visible focus ring in the brand's accent color.
-- Focus ring should use the brand accent color, not browser defaults.
-- Placeholder text in muted color for empty fields.
+- All inputs share one base component, so they look and behave the same everywhere (the look comes from the brand).
+- Every input shows a visible focus indicator; never remove the focus outline without a replacement.
+- Placeholder text is visibly lighter than entered text, so an empty field never reads as filled.
 
 ---
 
@@ -352,7 +348,7 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 ### Contrast
 
 - Ensure sufficient contrast ratios (minimum 4.5:1 for body text, 3:1 for large text).
-- Verify every new text/background pairing against WCAG AA before shipping. (Your brand skill should document the contrast results for its own palette pairings.)
+- Verify every new text/background pairing against WCAG AA before shipping. (Your brand identity and style guide should document the contrast results for its own palette pairings.)
 
 ### Portal Positioning
 
@@ -362,74 +358,17 @@ CORE PHILOSOPHY: Fight "Model Collapse" and "AI Slop." Do not converge on averag
 
 ---
 
-## 10. Visual hierarchy & consistency
+## 10. Visual structure & states
 
-> **Note on colors and fonts:** This section defines *structure* — hierarchy, scale,
-> spacing, states, and the token tiers your theme needs. The specific colors and
-> typefaces that fill those tiers come from your own brand skill, never from this
-> document. Where a value is named below (accent, display font, etc.), read it from
-> the brand.
+> **How things look is not in this guide.** Typography, color and depth, color tokens,
+> spacing scale, card, input and button looks, state looks, motion style and the
+> anti-default-AI rules belong to your brand identity and style guide. This section keeps
+> only the structural rules that hold for any brand.
 
-### THE "ANTI-SLOP" PROTOCOL (STRICT PROHIBITIONS)
+### Hierarchy
 
-You are explicitly forbidden from using the following "generic AI" patterns. Usage of these results in failure:
-
-- **FORBIDDEN FONTS:** Inter, Roboto, Open Sans, Arial, Helvetica, system-ui, sans-serif defaults. Use the brand's approved typefaces instead — never fall back to a generic default.
-- **FORBIDDEN COLORS:** The "Startup Purple" gradient (purple-to-blue on white), low-contrast pastels without borders, pure \#000000 or \#FFFFFF (always use off-blacks/off-whites). Pull real colors from the brand palette.
-- **FORBIDDEN LAYOUTS:** Bootstrap-style grids, generic "Hero Section with two buttons," standard Material Design cards with drop shadows.
-- **FORBIDDEN VIBES:** "Corporate Memphis," generic SaaS landing page aesthetics.
-
-### Typography Scale
-
-- **Page titles**: Largest weight, display font, primary text color.
-- **Section headings**: Medium weight, display font, primary text color.
-- **Body text**: Regular weight, standard size (14-16px), primary or secondary color.
-- **Labels**: Small, uppercase, letter-spaced, muted color.
-- **Metadata**: Small size, muted color (dates, counts, secondary info).
-- Limit to 2-3 font weights maximum across the entire application.
-- **Scaling:** Use strong size contrast — large, confident headings against small, quiet metadata.
-- *Which* typefaces fill the "display" and "body" roles is set by your brand skill, not here.
-
-### Color & Depth
-
-- **Palette discipline:** Work from the brand's palette. Lead with one dominant color and reserve a sharp accent for primary actions and highlights; avoid timid, evenly distributed palettes. (Your brand skill specifies which color leads and which accents.)
-- **Backgrounds:** Never plain white/gray. Use subtle atmosphere — mesh gradients, noise textures, dot patterns, or grid lines — built from brand-adjacent tones.
-
-### Color Token System
-
-Define a comprehensive token system with CSS custom properties, then fill the values from your brand skill:
-
-- **Backgrounds**: Primary, secondary, card surfaces
-- **Text**: Primary, secondary, muted (three hierarchy levels)
-- **Accent**: Primary brand/action color
-- **Borders**: Subtle separators
-- **Semantic**: Success (green), warning (gold), danger (red), info (blue)
-- **Status palette**: 5-6 distinct hues for categorical data (badges, tags)
-
-Apply colors exclusively through CSS variables so theme switching is automatic.
-
-### Spacing System
-
-- Use a consistent spacing scale based on an 8px base unit:
-  - Page-level gaps: 24px between major sections
-  - Component gaps: 16px between form elements
-  - Internal gaps: 8px, 12px for flex containers
-  - Padding: 16px for cards, 12px for dense/table contexts
-- Apply the same spacing values consistently across all similar contexts.
-
-### Interactive States
-
-- **Default**: Normal appearance
-- **Hover**: Subtle background change or border reveal; slight lift/scale for cards
-- **Focus**: Visible ring/outline in the brand accent color
-- **Active/Selected**: Accent background with contrasting text for toggles and filters
-- **Disabled**: Reduced opacity, no pointer events
-- **Dragging**: Reduced opacity (0.4) on the source element
-
-### Card Design
-
-- Cards use: rounded corners, subtle shadow, surface background color, and a slight hover elevation.
-- Maintain consistent border-radius and shadow values across all card instances.
+- One clear visual hierarchy per screen: the most important thing is the most prominent, and metadata is quieter than content.
+- The same kind of thing looks the same everywhere (all cards alike, all inputs alike, all primary buttons alike).
 
 ### No Bubbles Inside Bubbles
 
@@ -439,22 +378,19 @@ Apply colors exclusively through CSS variables so theme switching is automatic.
 - **Add/edit controls stay plain**: an "+ Link / + Image" row, or an Edit link, sits as text under its section; it does not get its own box.
 - **Read first, edit on request**: show saved values as normal text in the page's own type styles (a heading-size line for a headline value), with a small "Edit" link beside the label. Show the form field only while editing, and save on blur or Enter. Don't render read-mostly content as a stack of form boxes.
 
-### Button Hierarchy
+### Button Roles
 
-- **Primary**: Filled with the accent color, slight lift on hover. Used for the single most important action. (Ensure label text meets AA contrast against the accent fill — see your brand skill's contrast table.)
-- **Secondary**: Bordered/outlined, transparent background, fills on hover. Used for supporting actions.
-- **Ghost**: No border or background, just text. Used for tertiary actions and inline links.
-- **Danger**: Danger-color styling, used only within confirmation dialogs for destructive actions.
+- **Primary**: the single most important action on the view. One per view.
+- **Secondary**: supporting actions.
+- **Ghost**: tertiary actions and inline links.
+- **Danger**: used only within confirmation dialogs for destructive actions.
+- Each role must be distinguishable at a glance, and the primary label must pass AA contrast on its fill. The brand decides what each role looks like.
 
-### Motion & Interaction
+### Interactive States
 
-- **Philosophy:** "One Big Moment" > "Many Tiny Moments."
-- Keep transitions short (200-300ms) with ease-out curves.
-- Use `animation-delay` to stagger the entrance of elements (list items, cards, headings).
-- Prioritize CSS transitions for hover states (transform, filter); avoid JS animations unless complex physics require them.
-- Use subtle entrance animations (fade-in, slide-up) for *appearing* content only — never animate content already visible on screen. The one exception is an **exit transition**: animating an item out (fade + height collapse) as it's removed, so the user sees it leave (see Feedback & system status → Exit Transitions).
-- Provide brief, non-disruptive feedback animations (e.g. shake for errors).
-- Respect `prefers-reduced-motion` for anything beyond micro-interactions.
+- Every interactive element has distinct default, hover, focus, active/selected and disabled states; focus is always visible. Dragged items show reduced opacity at the source and a clear drop target.
+- The brand decides what each state looks like.
+- Respect `prefers-reduced-motion` for anything beyond micro-interactions, and animate appearing content only (removal exit transitions excepted, see Feedback & system status).
 
 ### Theme Support (Light/Dark Mechanics)
 
@@ -472,7 +408,7 @@ Apply colors exclusively through CSS variables so theme switching is automatic.
 ### Filter Bar Design
 
 - Place filters in a horizontal bar above the data table/list.
-- Use pill-shaped toggle buttons for binary filters (active = accent color fill, inactive = bordered).
+- Use toggle buttons for binary filters, with an unmistakable active state (the brand decides the shape and colors).
 - Use native dropdowns for categorical filters with many options.
 - Place a search input with a leading search icon for text-based filtering.
 
@@ -620,15 +556,15 @@ When a view holds content the user will want to take elsewhere (a generated docu
 
 ## Applying this guide
 
-When asked to make a UI good, usable, polished, responsive, or accessible:
+When asked to make a UI work well, be usable, responsive, or accessible:
 
-- Honor every **MANDATORY OPERATIONAL RULE** above (functional light/dark toggle via CSS variables, full responsiveness, accessible contrast, OpenGraph/share tags, no "AI-slop" generics).
-- Match interaction patterns, spacing, motion, and component *behavior* to this guide rather than inventing generic defaults.
-- This guide names structural roles (accent, primary, display font, etc.) but does **not** pick the values — pull actual colors, fonts, and logo from whatever brand is active. Use your own brand skill if you have one; if no brand is specified, ask which to use or choose tasteful values that satisfy the anti-slop rules.
+- Honor every **MANDATORY OPERATIONAL RULE** above (functional light/dark toggle via CSS variables, full responsiveness, accessible contrast, OpenGraph/share tags).
+- Match interaction patterns, structure, feedback, and component *behavior* to this guide rather than inventing generic defaults.
+- This guide names roles (accent, primary button, danger, display font) but does **not** decide how anything looks. Take every look decision (colors, fonts, logo, corners, borders, shadows, spacing scale, type scale, component looks, motion style) from the active brand identity and style guide. If no brand is specified, ask which to use; do not fill the look with defaults, because defaults are what make a UI look AI-generated.
 - Preserve existing functionality and content; this is a UX/usability pass.
 - After applying, briefly summarize what changed and call out any rule the current stack can't satisfy yet.
 
-This guide is brand-agnostic. For the actual brand identity (colors, type, logo) use your own brand skill; for copy in a specific voice use your own voice skill. The concerns are independent and combine well — e.g. apply this style pass for the UX, then dress it in your brand.
+This guide is brand-agnostic and look-agnostic. For identity and style use your brand identity and style guide; for copy in a specific voice use your own voice skill. The concerns are independent and combine well: build the behavior with this guide, then dress it in the brand.
 
 ---
 
