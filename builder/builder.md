@@ -12,6 +12,25 @@ This guide is **generic to any app.** Where something is specific to one app, it
 
 **Extending this skill:** any chat can read this file and propose additions without re-explaining its purpose. Good additions are *new failure-modes-turned-rules* (a way an AI build went wrong that a standing rule would prevent) and *new defaults* that remove a round-trip. Keep additions generic, example-driven, and short. This skill covers behind-the-scenes **build practice and process**; it delegates specialized concerns to companion skills (see §6) rather than duplicating them.
 
+## Start here: assess, then pick the mode
+
+When builder is invoked, even as a bare `/builder` with no instructions, **work out where things stand before doing anything.** Don't ask the prompter what state their project is in; look. Read the chat so far (what was already built, tested, approved or shipped in this session), then check the machine and the folder:
+
+- **Tools and logins:** `git`, `node`, `gh`, `railway` installed; `gh auth status`; `railway whoami`.
+- **The folder:** empty, or an app (a `package.json` and its scripts, the framework). Where it came from: a `.lovable` folder or `lovable-tagger` means Lovable, `.bolt` means Bolt.
+- **Git and GitHub:** a repo? Uncommitted changes? A remote (`git remote -v`)? Behind or ahead of it?
+- **Railway:** a linked project and service (`railway status`), a service linked to the repo, the last deploy's status, the public URL and whether it returns 200.
+- **Localhost:** is the dev server already running, and on which port (`lsof -iTCP -sTCP:LISTEN`)? Does `.env` hold every key `.env.example` and the code ask for?
+
+Then pick the mode and say it in one or two lines ("This is an existing app that isn't on GitHub yet. I'll get it running on localhost for you to test; when you say ship it, I'll set up GitHub and Railway."):
+
+1. **First time on this machine:** tools missing or not logged in. Install and log in (logins open the browser; say what to click), then carry on to the mode below.
+2. **New, empty project:** nothing to run yet. Ask what to build in one question, scaffold it with the architecture skill (§6), then run it on localhost.
+3. **Existing app, never launched:** code but no GitHub remote or no Railway service. From Lovable or Bolt, run the matching transfer skill first. Then run it on localhost for the prompter to test; on "ship it", run the launch check (§4.1).
+4. **Launched app, making a change:** remote and Railway service in place. Make the change asked for (if none was asked, report the app's state: what's uncommitted, whether localhost is up, whether the live site is healthy, and ask what's next), run it on localhost, and wait for "ship it" (§4).
+
+Fix anything broken you find on the way (a stopped dev server, a failed last deploy, `.env` tracked by git) and say what you fixed. Ask at most one question, and only when the mode can't be told from what you found.
+
 ## 0. Through-line: be self-sufficient
 
 **Verify, diagnose, and fix it yourself before involving the prompter.** Don't make them look at things you could have checked, or bounce a second prompt for something you could have caught. This through-line drives every section below.
