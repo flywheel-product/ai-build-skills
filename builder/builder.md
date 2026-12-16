@@ -42,6 +42,10 @@ A clean compile, a 200 response, and reading the code do **not** prove the chang
 - Reuse existing components and CSS; match the surrounding code's idioms instead of forking.
 - Watch base element styles that bite — e.g. a global `input, select { width: 100% }` means any custom select/input needs an explicit `width: auto` or it stretches and breaks its row.
 
+### Restyling an app
+
+When restyling or rebranding an app, change the look where it is set, not on top of it. Apps built with Tailwind and shadcn/ui (what Lovable, Bolt, v0 and most AI coding tools generate) have components that read their own variables (`--background`, `--foreground`, `--card`, `--primary`, `--primary-foreground`, `--secondary`, `--muted`, `--accent`, `--border`, `--input`, `--ring`, `--radius`; shadcn wants HSL numbers like `24 82% 40%`) and carry shapes and shadows in utility classes on each element (`rounded-xl`, `shadow-md`, `bg-white`). Adding brand variables with other names, or swapping only colors, leaves the default look in place: the app ends up looking like default AI in new colors. First list where colors, corners and shadows are set (the theme file such as `index.css` or `globals.css`, `tailwind.config`, and the utility classes), map the brand onto those variables, replace the classes that carry shape, shadow and color, then render and compare against the brand.
+
 ## 4. Test locally, then "ship it"
 
 The flow is **build → test on localhost → the prompter says "ship it" → commit and push → the host deploys.** No branches, no pull requests. On a host that deploys on push (Railway, wired as in §4.1), pushing to the default branch *is* the launch, so "ship it" means commit and push, then confirm it went live.
@@ -100,7 +104,7 @@ Builder is the conductor; delegate specialized work to companion skills so each 
 
 - **Visual verification / screenshots → the `screenshotqa` skill** (in this collection) — the render-and-review loop (§1), desktop and phone widths.
 - **The automated mobile compatibility suite → the `mobileqa` skill**, only when the prompter asks for it (§1).
-- **Anything user-visible — layout, interaction, look-and-feel → a `usability`/UX skill**; for brand identity (colors, type, logo) → your own brand skill.
+- **Anything user-visible — layout, interaction, look-and-feel → a `ux-and-usability` skill** for how it works; for how it looks, brand identity and style (colors, type, logo, shapes, depth, spacing, components, motion) → your own brand identity and style skill.
 - **User-facing copy → your own voice/copy skill.**
 - **Stack choice, new-app scaffolding, deploy/DB/analytics setup → your own architecture skill.**
 - **Before the first deploy, or before sharing a link publicly → a `security` skill** — treat it as a gate, not a someday.
